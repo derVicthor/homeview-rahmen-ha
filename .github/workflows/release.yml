@@ -1,10 +1,18 @@
-# Legt bei einem Tag vX.Y.Z ein Release mit homeview_rahmen.zip an. HACS nutzt das Release, Nutzer von Hand laden die ZIP.
-# Die Version im Manifest muss zum Tag passen, sonst bricht der Lauf ab (sonst zeigt HACS die falsche Version).
+# Legt das Release an, sobald auf main eine neue Version im Manifest steht: Tag vX.Y.Z und homeview_rahmen.zip. HACS nutzt das Release,
+# Nutzer von Hand laden die ZIP. Einen Tag von Hand zu setzen ist nicht nötig. Gibt es das Release zur Version schon, passiert nichts.
+# Von Hand startbar (Actions, "Run workflow"), zum Beispiel wenn ein Lauf ausgefallen ist.
 name: Release
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths:
+      - custom_components/**
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+concurrency:
+  group: release
 
 permissions:
   contents: write
@@ -15,11 +23,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Version prüfen
+      - name: Version lesen
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           V="$(python3 -c "import json;print(json.load(open('custom_components/homeview_rahmen/manifest.json'))['version'])")"
-          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "::error::Manifest sagt $V, das Tag heißt $GITHUB_REF_NAME"; exit 1; }
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          if gh release view "v$V" >/dev/null 2>&1; then
+            echo "Das Release v$V gibt es schon. Soll es eine neue Fassung werden, die Version im Manifest anheben."
+            echo "FERTIG=1" >> "$GITHUB_ENV"
+          fi
       - name: ZIP packen
+        if: env.FERTIG != '1'
         run: |
           mkdir -p ausgabe
           cd custom_components
@@ -34,8 +49,9 @@ jobs:
           PY
           python3 -c "import zipfile;n=zipfile.ZipFile('../ausgabe/homeview_rahmen.zip').namelist();assert 'homeview_rahmen/manifest.json' in n, n"
       - name: Release anlegen
+        if: env.FERTIG != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" ausgabe/homeview_rahmen.zip --title "HomeView Rahmen $GITHUB_REF_NAME" \
+          gh release create "v$VERSION" ausgabe/homeview_rahmen.zip --target "$GITHUB_SHA" --title "HomeView Rahmen v$VERSION" \
             --notes "Home-Assistant-Erweiterung für den HomeView-Rahmen. Installation: siehe README. Mit HACS über „Benutzerdefinierte Repositories“, von Hand mit der ZIP."
