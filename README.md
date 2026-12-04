@@ -140,5 +140,5 @@ automation:
 - Tests: `pip install -r requirements-test.txt` und `pytest` im Hauptordner. Die Tests nutzen einen nachgebauten Rahmen und
   prüfen nicht die App selbst. Ändert sich die Schnittstelle in der App, müssen `docs/schnittstelle.md`, der Nachbau in
   `tests/conftest.py` und die Erweiterung zusammen angepasst werden.
-- Eine neue Fassung veröffentlichen: `version` in `custom_components/homeview_rahmen/manifest.json` anheben, dann ein Tag
-  `vX.Y.Z` setzen. Der Workflow „Release“ legt das Release mit `homeview_rahmen.zip` an, HACS nutzt es.
+- Eine neue Fassung veröffentlichen: `version` in `custom_components/homeview_rahmen/manifest.json` anheben und mergen. Der Workflow
+  „Release“ legt dann von selbst das Release `vX.Y.Z` mit `homeview_rahmen.zip` an, HACS nutzt es. Ein Tag von Hand ist nicht nötig.
