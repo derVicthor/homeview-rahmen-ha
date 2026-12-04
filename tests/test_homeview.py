@@ -308,3 +308,74 @@ async def test_picture_error_does_not_disturb_the_rest(hass: HomeAssistant, aioc
     assert state_of(hass, "switch", "screen").state == "on"
     assert state_of(hass, "image", "view").state != "unavailable"  # das letzte Bild bleibt
 
+
+
+# ---------- Vorheriges Foto, Diashow anhalten, Raumhelligkeit ----------
+
+async def test_previous_photo_button(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock)
+    await hass.services.async_call("button", "press", {"entity_id": state_of(hass, "button", "prev_photo").entity_id}, blocking=True)
+    assert posts(aioclient_mock) == [{"cmd": "prev"}]
+
+
+async def test_slideshow_switch_holds_and_continues(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock, dict(STATUS, paused=False))
+    st = state_of(hass, "switch", "slideshow")
+    assert st.state == "on"
+    await hass.services.async_call("switch", "turn_off", {"entity_id": st.entity_id}, blocking=True)
+    await hass.services.async_call("switch", "turn_on", {"entity_id": st.entity_id}, blocking=True)
+    assert posts(aioclient_mock) == [{"cmd": "pause", "on": True, "minutes": 60}, {"cmd": "pause", "on": False, "minutes": 60}]
+
+
+async def test_slideshow_switch_shows_a_pause(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock, dict(STATUS, paused=True))
+    assert state_of(hass, "switch", "slideshow").state == "off"
+
+
+async def test_older_app_has_no_slideshow_switch_value(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock)  # STATUS ohne "paused"
+    assert state_of(hass, "switch", "slideshow").state == "unavailable"
+
+
+async def test_pause_service_with_duration(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock)
+    dev = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, UID)})
+    await hass.services.async_call(DOMAIN, "pause_slideshow", {"device_id": dev.id, "duration": 30}, blocking=True)
+    await hass.services.async_call(DOMAIN, "pause_slideshow", {}, blocking=True)
+    assert posts(aioclient_mock) == [{"cmd": "pause", "on": True, "minutes": 30}, {"cmd": "pause", "on": True, "minutes": 60}]
+
+
+@pytest.mark.parametrize("duration", [0, 721])
+async def test_pause_service_rejects_bad_duration(hass: HomeAssistant, aioclient_mock, entry, duration):
+    await setup(hass, entry, aioclient_mock)
+    with pytest.raises(vol.Invalid):
+        await hass.services.async_call(DOMAIN, "pause_slideshow", {"duration": duration}, blocking=True)
+    assert posts(aioclient_mock) == []
+
+
+async def test_pause_service_names_the_frame_that_did_not_answer(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock)
+    aioclient_mock.clear_requests()
+    aioclient_mock.post(f"{BASE}/cmd", exc=aiohttp.ClientError("weg"))
+    with pytest.raises(HomeAssistantError, match="Wohnzimmer"):
+        await hass.services.async_call(DOMAIN, "pause_slideshow", {}, blocking=True)
+
+
+async def test_room_brightness_only_with_light_sensor(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock)
+    assert er.async_get(hass).async_get_entity_id("sensor", DOMAIN, f"{UID}_lux") is None
+
+
+async def test_room_brightness_shows_value_even_when_dark(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock, dict(STATUS, lux=0.0))
+    assert state_of(hass, "sensor", "lux").state == "0.0"
+
+
+async def test_room_brightness_appears_after_the_app_update(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock)
+    assert er.async_get(hass).async_get_entity_id("sensor", DOMAIN, f"{UID}_lux") is None
+    aioclient_mock.clear_requests()
+    mock_frame(aioclient_mock, dict(STATUS, lux=42.5))
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=40))
+    await hass.async_block_till_done()
+    assert state_of(hass, "sensor", "lux").state == "42.5"

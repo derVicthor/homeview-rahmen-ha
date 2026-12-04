@@ -8,6 +8,9 @@ Automationen einbauen, ohne dass irgendjemand außerhalb deines Netzes etwas dav
 - **Bildschirm** nachts oder wenn niemand zu Hause ist ausschalten, und morgens wieder an.
 - **Helligkeit** zur Tageszeit oder nach einem Lichtsensor anpassen.
 - **Nächstes Foto** auf Knopfdruck, zum Beispiel per Taster oder Sprachbefehl.
+- **Vorheriges Foto und Pause:** Gäste wollen das Foto von eben noch einmal sehen, oder du willst, dass es stehen bleibt, solange
+  ihr darüber redet. Die Pause endet nach 60 Minuten von selbst, damit der Rahmen nicht tagelang auf einem Foto hängt.
+- **Raumhelligkeit** als Messwert für deine Automationen, zum Beispiel „Licht an, wenn es im Wohnzimmer dunkel wird“ (nur bei Rahmen mit Lichtsensor).
 - **Nachrichten auf den Rahmen schicken:** Es erscheint die Karte „Nachricht von …“ mit dem Text, den du schreibst. Sie bleibt,
   bis jemand sie antippt. Praktisch für „Wir sind gleich da“ oder „Essen ist fertig“.
 - Du siehst, ob der Rahmen an ist, ob er seine Fotos bekommt und wie viel Platz noch frei ist.
@@ -60,6 +63,9 @@ Hast du den Code am Rahmen erneuert, fragt Home Assistant von selbst nach dem ne
 | Bildschirm (Schalter) | Aus: der Bildschirm bleibt dunkel. Die Taste am Rahmen weckt ihn jederzeit. |
 | Helligkeit (Regler) | 1 bis 100 Prozent. Stellst du den Regler, gilt dein Wert und die Lichtsensor-Automatik des Rahmens (falls er einen hat) ist aus. Die Automatik schaltest du am Rahmen wieder ein. Solange sie läuft, zeigt der Regler keinen Wert. In der Nachtruhe stellt der Rahmen die Helligkeit auch selbst um. |
 | Nächstes Foto (Taste) | Wechselt das Foto sofort |
+| Vorheriges Foto (Taste) | Zeigt das Foto davor, bis zu 30 zurück |
+| Diashow läuft (Schalter) | Aus: das Foto bleibt stehen. Nach 60 Minuten läuft die Diashow von selbst weiter. Eine andere Dauer stellst du mit dem Dienst „Diashow anhalten“ ein. Bei einer älteren App „nicht verfügbar“. |
+| Raumhelligkeit (Sensor) | Lux, geglättet. Gibt es nur bei Rahmen mit Lichtsensor. |
 | Aktuelle Anzeige (Bild) | Ein Bild dessen, was der Rahmen gerade zeigt, in der Größe des Rahmens (höchstens 1920 Pixel an der längsten Seite). Es erneuert sich etwa einmal pro Minute, wenn die Uhr umspringt, und sofort nach „Nächstes Foto“, einer Nachricht oder dem Einschalten des Bildschirms. Ist der Bildschirm aus, bleibt das letzte Bild stehen. Ein laufendes Video ist nur bei Rahmen mit Root im Bild, sonst bleibt das letzte Bild stehen. |
 | Fotos in der Runde | Wie viele Fotos der Rahmen zeigt |
 | Fotoserver erreichbar | Zeigt, ob der Rahmen seine Fotos bekommt |
@@ -83,6 +89,28 @@ Der Dienst heißt **HomeView Rahmen: Nachricht senden** (`homeview_rahmen.send_m
 
 Als Ziel wählst du einen Rahmen oder mehrere. **Ohne Ziel geht die Nachricht an alle eingerichteten Rahmen.**
 Die Nachricht wartet, bis der Bildschirm an ist, und kommt höchstens dreimal wieder, wenn niemand sie antippt.
+
+## Diashow anhalten
+
+Der Dienst heißt **HomeView Rahmen: Diashow anhalten** (`homeview_rahmen.pause_slideshow`). Das Foto bleibt stehen und die Diashow
+läuft nach `duration` Minuten von selbst weiter (Standard 60, höchstens 720). Ein Ziel wählst du wie bei der Nachricht, ohne Ziel
+gilt es für alle Rahmen. Wieder starten kannst du jederzeit mit dem Schalter „Diashow läuft“. Ein Neustart der App beendet die Pause.
+
+```yaml
+actions:
+  - action: homeview_rahmen.pause_slideshow
+    data:
+      duration: 30
+```
+
+Raumhelligkeit in einer Automation, zum Beispiel Licht an, wenn es dunkel wird:
+
+```yaml
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.wohnzimmer_raumhelligkeit
+    below: 15
+```
 
 ### Beispiele
 

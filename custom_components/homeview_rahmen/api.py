@@ -80,6 +80,12 @@ class HomeViewApi:
     async def next_photo(self) -> None:
         await self.command("next")
 
+    async def prev_photo(self) -> None:
+        await self.command("prev")
+
+    async def set_pause(self, on: bool, minutes: int = 60) -> None:
+        await self.command("pause", on=on, minutes=int(minutes))
+
     async def set_screen(self, on: bool) -> None:
         await self.command("screen", on=on)
 

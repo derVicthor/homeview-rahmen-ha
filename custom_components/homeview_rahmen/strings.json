@@ -62,6 +62,9 @@
       },
       "uptime": {
         "name": "Running for"
+      },
+      "lux": {
+        "name": "Room brightness"
       }
     },
     "binary_sensor": {
@@ -75,6 +78,9 @@
     "switch": {
       "screen": {
         "name": "Screen"
+      },
+      "slideshow": {
+        "name": "Slideshow running"
       }
     },
     "number": {
@@ -85,6 +91,9 @@
     "button": {
       "next_photo": {
         "name": "Next photo"
+      },
+      "prev_photo": {
+        "name": "Previous photo"
       }
     },
     "image": {
@@ -117,6 +126,16 @@
         "duration": {
           "name": "Duration (minutes)",
           "description": "How long the message may still be shown."
+        }
+      }
+    },
+    "pause_slideshow": {
+      "name": "Pause slideshow",
+      "description": "Holds the current photo. It continues by itself after the time below.",
+      "fields": {
+        "duration": {
+          "name": "Duration (minutes)",
+          "description": "How long the photo stays."
         }
       }
     }

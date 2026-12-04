@@ -2,6 +2,9 @@
   "services": {
     "send_message": {
       "service": "mdi:image-frame"
+    },
+    "pause_slideshow": {
+      "service": "mdi:image-frame"
     }
   }
 }
