@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - custom_components/**
+      - .github/workflows/release.yml
   workflow_dispatch:
 
 concurrency:
