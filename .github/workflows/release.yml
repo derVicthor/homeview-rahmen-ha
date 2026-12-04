@@ -1,0 +1,41 @@
+# Legt bei einem Tag vX.Y.Z ein Release mit homeview_rahmen.zip an. HACS nutzt das Release, Nutzer von Hand laden die ZIP.
+# Die Version im Manifest muss zum Tag passen, sonst bricht der Lauf ab (sonst zeigt HACS die falsche Version).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Version prüfen
+        run: |
+          V="$(python3 -c "import json;print(json.load(open('custom_components/homeview_rahmen/manifest.json'))['version'])")"
+          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "::error::Manifest sagt $V, das Tag heißt $GITHUB_REF_NAME"; exit 1; }
+      - name: ZIP packen
+        run: |
+          mkdir -p ausgabe
+          cd custom_components
+          python3 - <<'PY'
+          import os, zipfile
+          z = zipfile.ZipFile("../ausgabe/homeview_rahmen.zip", "w", zipfile.ZIP_DEFLATED)
+          for root, dirs, files in os.walk("homeview_rahmen"):
+              dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+              for name in sorted(files):
+                  z.write(os.path.join(root, name))
+          z.close()
+          PY
+          python3 -c "import zipfile;n=zipfile.ZipFile('../ausgabe/homeview_rahmen.zip').namelist();assert 'homeview_rahmen/manifest.json' in n, n"
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" ausgabe/homeview_rahmen.zip --title "HomeView Rahmen $GITHUB_REF_NAME" \
+            --notes "Home-Assistant-Erweiterung für den HomeView-Rahmen. Installation: siehe README. Mit HACS über „Benutzerdefinierte Repositories“, von Hand mit der ZIP."

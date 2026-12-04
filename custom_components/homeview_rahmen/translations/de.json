@@ -1,0 +1,124 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "HomeView-Rahmen hinzufügen",
+        "description": "Am Rahmen: Einstellungen, „Über deinen Rahmen“, „Smart Home“ einschalten. Dort stehen der Code und die Adresse.",
+        "data": {
+          "name": "Name (zum Beispiel Wohnzimmer)",
+          "host": "Adresse des Rahmens",
+          "port": "Port",
+          "code": "Code"
+        }
+      },
+      "confirm": {
+        "title": "Rahmen verbinden",
+        "description": "{name} wurde im Netzwerk gefunden. Gib den Code ein, den der Rahmen anzeigt (Einstellungen, „Smart Home“).",
+        "data": {
+          "name": "Name (zum Beispiel Wohnzimmer)",
+          "code": "Code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuer Code nötig",
+        "description": "Der Code am Rahmen wurde erneuert. Trage den neuen Code ein.",
+        "data": {
+          "code": "Code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Rahmen antwortet nicht. Ist er an, im selben WLAN, und ist „Smart Home“ am Rahmen eingeschaltet?",
+      "invalid_auth": "Der Code stimmt nicht.",
+      "blocked": "Zu oft ein falscher Code. Bitte eine Minute warten.",
+      "not_homeview": "Das ist kein HomeView-Rahmen."
+    },
+    "abort": {
+      "already_configured": "Dieser Rahmen ist schon eingerichtet.",
+      "not_homeview": "Das ist kein HomeView-Rahmen.",
+      "reauth_successful": "Der neue Code ist gespeichert."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "version": {
+        "name": "App-Version"
+      },
+      "battery": {
+        "name": "Akku"
+      },
+      "photos": {
+        "name": "Fotos in der Runde"
+      },
+      "store_mb": {
+        "name": "Gespeicherte Fotos"
+      },
+      "videos_mb": {
+        "name": "Gespeicherte Videos"
+      },
+      "free_mb": {
+        "name": "Freier Speicher"
+      },
+      "uptime": {
+        "name": "Läuft seit"
+      }
+    },
+    "binary_sensor": {
+      "photo_server": {
+        "name": "Fotoserver erreichbar"
+      },
+      "charging": {
+        "name": "Lädt"
+      }
+    },
+    "switch": {
+      "screen": {
+        "name": "Bildschirm"
+      }
+    },
+    "number": {
+      "brightness": {
+        "name": "Helligkeit"
+      }
+    },
+    "button": {
+      "next_photo": {
+        "name": "Nächstes Foto"
+      }
+    },
+    "image": {
+      "view": {
+        "name": "Aktuelle Anzeige"
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Nachricht senden",
+      "description": "Zeigt auf dem Rahmen eine Karte „Nachricht“. Sie bleibt, bis jemand sie antippt.",
+      "fields": {
+        "message": {
+          "name": "Text",
+          "description": "Die Nachricht, höchstens 280 Zeichen."
+        },
+        "sender": {
+          "name": "Absender",
+          "description": "Wer schreibt? Erscheint als „Nachricht von …“."
+        },
+        "line": {
+          "name": "Zeile darunter",
+          "description": "Eine kurze Zeile unter dem Text."
+        },
+        "sound": {
+          "name": "Ton",
+          "description": "Mit sanftem Ton erscheinen."
+        },
+        "duration": {
+          "name": "Dauer (Minuten)",
+          "description": "So lange darf die Nachricht noch gezeigt werden."
+        }
+      }
+    }
+  }
+}

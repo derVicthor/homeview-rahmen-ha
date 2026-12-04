@@ -1,0 +1,31 @@
+# Tests der Erweiterung gegen einen nachgebauten Rahmen. Home Assistant braucht Python 3.13, das holt uv.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Prüfen, dass Manifest und Übersetzungen gültiges JSON sind
+        run: |
+          python3 - <<'PY'
+          import glob, json
+          for f in glob.glob("custom_components/**/*.json", recursive=True) + ["hacs.json"]:
+              json.load(open(f, encoding="utf-8"))
+              print("ok", f)
+          PY
+      - name: Erweiterung testen
+        run: |
+          python3 -m pip install --user uv
+          export PATH="$HOME/.local/bin:$PATH"
+          uv venv --python 3.13 "$RUNNER_TEMP/ha-venv"
+          uv pip install --python "$RUNNER_TEMP/ha-venv/bin/python" -r requirements-test.txt
+          "$RUNNER_TEMP/ha-venv/bin/python" -m pytest -q
