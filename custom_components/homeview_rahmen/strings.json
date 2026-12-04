@@ -1,0 +1,124 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add HomeView frame",
+        "description": "On the frame: settings, “About your frame”, switch on “Smart Home”. The code and address are shown there.",
+        "data": {
+          "name": "Name (for example Living room)",
+          "host": "Address of the frame",
+          "port": "Port",
+          "code": "Code"
+        }
+      },
+      "confirm": {
+        "title": "Connect frame",
+        "description": "{name} was found on your network. Enter the code the frame shows (settings, “Smart Home”).",
+        "data": {
+          "name": "Name (for example Living room)",
+          "code": "Code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New code needed",
+        "description": "The code on the frame was renewed. Enter the new code.",
+        "data": {
+          "code": "Code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The frame does not answer. Is it on, on the same network, and is “Smart Home” switched on?",
+      "invalid_auth": "The code is wrong.",
+      "blocked": "Too many wrong codes. Please wait a minute.",
+      "not_homeview": "This is not a HomeView frame."
+    },
+    "abort": {
+      "already_configured": "This frame is already set up.",
+      "not_homeview": "This is not a HomeView frame.",
+      "reauth_successful": "The new code is saved."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "version": {
+        "name": "App version"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "photos": {
+        "name": "Photos in rotation"
+      },
+      "store_mb": {
+        "name": "Stored photos"
+      },
+      "videos_mb": {
+        "name": "Stored videos"
+      },
+      "free_mb": {
+        "name": "Free storage"
+      },
+      "uptime": {
+        "name": "Running for"
+      }
+    },
+    "binary_sensor": {
+      "photo_server": {
+        "name": "Photo server reachable"
+      },
+      "charging": {
+        "name": "Charging"
+      }
+    },
+    "switch": {
+      "screen": {
+        "name": "Screen"
+      }
+    },
+    "number": {
+      "brightness": {
+        "name": "Brightness"
+      }
+    },
+    "button": {
+      "next_photo": {
+        "name": "Next photo"
+      }
+    },
+    "image": {
+      "view": {
+        "name": "Current view"
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Send message",
+      "description": "Shows a “Message” card on the frame. It stays until someone taps it.",
+      "fields": {
+        "message": {
+          "name": "Text",
+          "description": "The message, at most 280 characters."
+        },
+        "sender": {
+          "name": "Sender",
+          "description": "Who writes? Shown as “Message from …”."
+        },
+        "line": {
+          "name": "Line below",
+          "description": "A short line below the text."
+        },
+        "sound": {
+          "name": "Sound",
+          "description": "Appear with a soft sound."
+        },
+        "duration": {
+          "name": "Duration (minutes)",
+          "description": "How long the message may still be shown."
+        }
+      }
+    }
+  }
+}

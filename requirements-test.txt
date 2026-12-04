@@ -1,0 +1,3 @@
+# Fest, damit die Tests nicht von selbst kaputtgehen, wenn eine neue Home-Assistant-Version erscheint.
+# Eine neue Version bewusst anheben und die Tests dabei durchlaufen lassen.
+pytest-homeassistant-custom-component==0.13.316

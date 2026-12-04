@@ -1,0 +1,18 @@
+{
+  "domain": "homeview_rahmen",
+  "name": "HomeView Rahmen",
+  "codeowners": [
+    "@derVicthor"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/derVicthor/homeview-rahmen-ha",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/derVicthor/homeview-rahmen-ha/issues",
+  "requirements": [],
+  "version": "1.0.0",
+  "zeroconf": [
+    "_homeview._tcp.local."
+  ]
+}
