@@ -39,7 +39,7 @@ Weitere Statuscodes: `401` Code fehlt oder falsch, `404` unbekannter Weg, `405` 
 | `battery`, `charging` | Nur bei Rahmen mit Akku |
 | `sync`, `photos`, `errs`, `down` | Die Zahlen der Seite: Sekunden seit dem letzten Abgleich (-1: noch nie), Fotos in der Runde, Ausfälle in 24 Stunden, Fotoserver gerade nicht erreichbar (0/1). Fehlen in den ersten etwa 15 Sekunden nach dem Start |
 | `paused` | `true`, wenn die Diashow angehalten ist (`pause`). Ältere Apps haben das Feld nicht |
-| `lux` | Raumhelligkeit in Lux (geglättet, eine Nachkommastelle). Kommt auch bei Helligkeit von Hand. **Fehlt** ohne Lichtsensor oder vor der ersten Messung |
+| `lux` | Raumhelligkeit in Lux (geglättet, eine Nachkommastelle). Kommt auch bei Helligkeit von Hand. Die Sensoren sind grob (beim kleinen Rahmen etwa 0 bis 3 im Zimmer). **Fehlt** ohne Lichtsensor oder vor der ersten Messung |
 | `store_mb`, `videos_mb`, `free_mb` | Gespeicherte Fotos, gespeicherte Videos, freier Platz |
 
 ### Befehle (`POST /cmd`, JSON mit `cmd`)

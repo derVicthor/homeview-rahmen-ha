@@ -65,7 +65,7 @@ Hast du den Code am Rahmen erneuert, fragt Home Assistant von selbst nach dem ne
 | Nächstes Foto (Taste) | Wechselt das Foto sofort |
 | Vorheriges Foto (Taste) | Zeigt das Foto davor, bis zu 30 zurück |
 | Diashow läuft (Schalter) | Aus: das Foto bleibt stehen. Nach 60 Minuten läuft die Diashow von selbst weiter. Eine andere Dauer stellst du mit dem Dienst „Diashow anhalten“ ein. Bei einer älteren App „nicht verfügbar“. |
-| Raumhelligkeit (Sensor) | Lux, geglättet. Gibt es nur bei Rahmen mit Lichtsensor. |
+| Raumhelligkeit (Sensor) | Lux, geglättet. Gibt es nur bei Rahmen mit Lichtsensor. Die Sensoren der Rahmen sind grob (beim kleinen Rahmen Werte von etwa 0 bis 3 in einem Zimmer): gut für „hell oder dunkel“, nicht für feine Stufen. Wähle in Automationen eine niedrige Schwelle. |
 | Aktuelle Anzeige (Bild) | Ein Bild dessen, was der Rahmen gerade zeigt, in der Größe des Rahmens (höchstens 1920 Pixel an der längsten Seite). Es erneuert sich etwa einmal pro Minute, wenn die Uhr umspringt, und sofort nach „Nächstes Foto“, einer Nachricht oder dem Einschalten des Bildschirms. Ist der Bildschirm aus, bleibt das letzte Bild stehen. Ein laufendes Video ist nur bei Rahmen mit Root im Bild, sonst bleibt das letzte Bild stehen. |
 | Fotos in der Runde | Wie viele Fotos der Rahmen zeigt |
 | Fotoserver erreichbar | Zeigt, ob der Rahmen seine Fotos bekommt |
@@ -109,7 +109,7 @@ Raumhelligkeit in einer Automation, zum Beispiel Licht an, wenn es dunkel wird:
 triggers:
   - trigger: numeric_state
     entity_id: sensor.wohnzimmer_raumhelligkeit
-    below: 15
+    below: 1   # die Sensoren der Rahmen sind grob: etwa 0 bis 3 in einem Zimmer, also eine niedrige Schwelle
 ```
 
 ### Beispiele
