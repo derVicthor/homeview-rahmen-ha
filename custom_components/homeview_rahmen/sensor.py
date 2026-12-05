@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription, SensorStateClass
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfInformation, UnitOfTime
-from homeassistant.core import HomeAssistant
+from homeassistant.const import LIGHT_LUX, PERCENTAGE, EntityCategory, UnitOfInformation, UnitOfTime
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import HomeViewConfigEntry
@@ -30,6 +30,15 @@ SENSORS: tuple[HomeViewSensorDescription, ...] = (
         device_class=SensorDeviceClass.BATTERY,
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
+    ),
+    HomeViewSensorDescription(
+        key="lux",
+        translation_key="lux",
+        value_key="lux",
+        device_class=SensorDeviceClass.ILLUMINANCE,
+        native_unit_of_measurement=LIGHT_LUX,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
     ),
     HomeViewSensorDescription(
         key="photos", translation_key="photos", value_key="photos", state_class=SensorStateClass.MEASUREMENT, icon="mdi:image-multiple"
@@ -72,10 +81,19 @@ SENSORS: tuple[HomeViewSensorDescription, ...] = (
 
 async def async_setup_entry(hass: HomeAssistant, entry: HomeViewConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
     coordinator = entry.runtime_data
-    # Ein Rahmen am Netzteil hat keinen Akku: den Eintrag gibt es nur, wenn der Rahmen einen meldet.
-    async_add_entities(
-        HomeViewSensor(coordinator, d) for d in SENSORS if d.value_key in (coordinator.data or {})
-    )
+    known: set[str] = set()
+
+    @callback
+    def add_new() -> None:
+        # Akku und Raumhelligkeit gibt es nur, wenn der Rahmen sie meldet (Netzteil, Sensor). Eine App, die das erst nach dem Start
+        # lernt (Update am Rahmen), bekommt die Einträge, sobald die Werte da sind.
+        new = [d for d in SENSORS if d.key not in known and d.value_key in (coordinator.data or {})]
+        known.update(d.key for d in new)
+        if new:
+            async_add_entities(HomeViewSensor(coordinator, d) for d in new)
+
+    add_new()
+    entry.async_on_unload(coordinator.async_add_listener(add_new))
 
 
 class HomeViewSensor(HomeViewEntity, SensorEntity):
