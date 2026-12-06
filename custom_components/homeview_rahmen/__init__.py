@@ -26,7 +26,16 @@ from .const import (
 )
 from .coordinator import HomeViewCoordinator
 
-PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.SWITCH, Platform.NUMBER, Platform.BUTTON, Platform.IMAGE]
+PLATFORMS = [
+    Platform.SENSOR,
+    Platform.BINARY_SENSOR,
+    Platform.SWITCH,
+    Platform.NUMBER,
+    Platform.BUTTON,
+    Platform.IMAGE,
+    Platform.SELECT,
+    Platform.TIME,
+]
 
 type HomeViewConfigEntry = ConfigEntry[HomeViewCoordinator]
 

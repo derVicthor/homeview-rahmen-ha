@@ -379,3 +379,51 @@ async def test_room_brightness_appears_after_the_app_update(hass: HomeAssistant,
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=40))
     await hass.async_block_till_done()
     assert state_of(hass, "sensor", "lux").state == "42.5"
+
+
+# ---------- Nachtruhe ----------
+
+NIGHT = dict(STATUS, night="dim", night_from=22 * 60, night_to=7 * 60 + 30)
+
+
+async def test_night_entities_show_the_frame(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock, NIGHT)
+    assert state_of(hass, "select", "night").state == "dim"
+    assert state_of(hass, "time", "night_from").state == "22:00:00"
+    assert state_of(hass, "time", "night_to").state == "07:30:00"
+
+
+@pytest.mark.parametrize("mode", ["none", "dim", "off"])
+async def test_night_mode_is_sent(hass: HomeAssistant, aioclient_mock, entry, mode):
+    await setup(hass, entry, aioclient_mock, NIGHT)
+    await hass.services.async_call("select", "select_option", {"entity_id": state_of(hass, "select", "night").entity_id, "option": mode}, blocking=True)
+    assert posts(aioclient_mock) == [{"cmd": "night", "mode": mode}]
+
+
+async def test_night_times_are_sent_in_minutes(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock, NIGHT)
+    from datetime import time
+    await hass.services.async_call("time", "set_value", {"entity_id": state_of(hass, "time", "night_from").entity_id, "time": time(23, 15)}, blocking=True)
+    await hass.services.async_call("time", "set_value", {"entity_id": state_of(hass, "time", "night_to").entity_id, "time": time(6, 5)}, blocking=True)
+    assert posts(aioclient_mock) == [{"cmd": "night", "from": 23 * 60 + 15}, {"cmd": "night", "to": 6 * 60 + 5}]
+
+
+async def test_night_times_unavailable_with_hours_per_weekday(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock, dict(STATUS, night="off"))  # der Rahmen meldet dann keine gemeinsamen Zeiten
+    assert state_of(hass, "select", "night").state == "off"
+    assert state_of(hass, "time", "night_from").state == "unavailable"
+    assert state_of(hass, "time", "night_to").state == "unavailable"
+
+
+async def test_older_app_has_no_night_values(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock)  # STATUS ohne Nachtruhe
+    assert state_of(hass, "select", "night").state == "unavailable"
+    assert state_of(hass, "time", "night_from").state == "unavailable"
+
+
+async def test_night_error_is_reported_plainly(hass: HomeAssistant, aioclient_mock, entry):
+    await setup(hass, entry, aioclient_mock, NIGHT)
+    aioclient_mock.clear_requests()
+    aioclient_mock.post(f"{BASE}/cmd", exc=aiohttp.ClientError("weg"))
+    with pytest.raises(HomeAssistantError, match="nicht geantwortet"):
+        await hass.services.async_call("select", "select_option", {"entity_id": state_of(hass, "select", "night").entity_id, "option": "off"}, blocking=True)
