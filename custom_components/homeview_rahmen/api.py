@@ -86,6 +86,17 @@ class HomeViewApi:
     async def set_pause(self, on: bool, minutes: int = 60) -> None:
         await self.command("pause", on=on, minutes=int(minutes))
 
+    async def set_night(self, mode: str | None = None, start: int | None = None, end: int | None = None) -> None:
+        """Nachtruhe: mode none/dim/off, Zeiten in Minuten nach Mitternacht (nur das, was gegeben ist, wird geändert)."""
+        args: dict[str, Any] = {}
+        if mode is not None:
+            args["mode"] = mode
+        if start is not None:
+            args["from"] = int(start)
+        if end is not None:
+            args["to"] = int(end)
+        await self.command("night", **args)
+
     async def set_screen(self, on: bool) -> None:
         await self.command("screen", on=on)
 

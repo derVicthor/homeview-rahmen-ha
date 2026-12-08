@@ -10,6 +10,8 @@ Automationen einbauen, ohne dass irgendjemand außerhalb deines Netzes etwas dav
 - **Nächstes Foto** auf Knopfdruck, zum Beispiel per Taster oder Sprachbefehl.
 - **Vorheriges Foto und Pause:** Gäste wollen das Foto von eben noch einmal sehen, oder du willst, dass es stehen bleibt, solange
   ihr darüber redet. Die Pause endet nach 60 Minuten von selbst, damit der Rahmen nicht tagelang auf einem Foto hängt.
+- **Nachtruhe** ein- und ausschalten, auf „Gedimmt“ oder „Bildschirm aus“ stellen und die Zeiten ändern: im Urlaub bleibt der Rahmen hell,
+  am Wochenende beginnt die Ruhe später.
 - **Raumhelligkeit** als Messwert für deine Automationen, zum Beispiel „Licht an, wenn es im Wohnzimmer dunkel wird“ (nur bei Rahmen mit Lichtsensor).
 - **Nachrichten auf den Rahmen schicken:** Es erscheint die Karte „Nachricht von …“ mit dem Text, den du schreibst. Sie bleibt,
   bis jemand sie antippt. Praktisch für „Wir sind gleich da“ oder „Essen ist fertig“.
@@ -65,6 +67,8 @@ Hast du den Code am Rahmen erneuert, fragt Home Assistant von selbst nach dem ne
 | Nächstes Foto (Taste) | Wechselt das Foto sofort |
 | Vorheriges Foto (Taste) | Zeigt das Foto davor, bis zu 30 zurück |
 | Diashow läuft (Schalter) | Aus: das Foto bleibt stehen. Nach 60 Minuten läuft die Diashow von selbst weiter. Eine andere Dauer stellst du mit dem Dienst „Diashow anhalten“ ein. Bei einer älteren App „nicht verfügbar“. |
+| Nachtruhe (Auswahl) | „Keine“: der Rahmen bleibt nachts hell. „Gedimmt“: das Foto ist nachts nur schwach zu sehen. „Bildschirm aus“: nachts ist alles dunkel. Die Zeiten bleiben gespeichert, auch bei „Keine“. |
+| Nachtruhe ab, Wieder hell um (Uhrzeit) | Auf die Minute genau. „Nicht verfügbar“, solange am Rahmen „Je Wochentag“ eingestellt ist. Die Auswahl geht dann trotzdem. |
 | Raumhelligkeit (Sensor) | Lux, geglättet. Gibt es nur bei Rahmen mit Lichtsensor. Die Sensoren der Rahmen sind grob (beim kleinen Rahmen Werte von etwa 0 bis 3 in einem Zimmer): gut für „hell oder dunkel“, nicht für feine Stufen. Wähle in Automationen eine niedrige Schwelle. |
 | Aktuelle Anzeige (Bild) | Ein Bild dessen, was der Rahmen gerade zeigt, in der Größe des Rahmens (höchstens 1920 Pixel an der längsten Seite). Es erneuert sich etwa einmal pro Minute, wenn die Uhr umspringt, und sofort nach „Nächstes Foto“, einer Nachricht oder dem Einschalten des Bildschirms. Ist der Bildschirm aus, bleibt das letzte Bild stehen. Ein laufendes Video ist nur bei Rahmen mit Root im Bild, sonst bleibt das letzte Bild stehen. |
 | Fotos in der Runde | Wie viele Fotos der Rahmen zeigt |

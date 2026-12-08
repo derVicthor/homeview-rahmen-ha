@@ -39,6 +39,8 @@ Weitere Statuscodes: `401` Code fehlt oder falsch, `404` unbekannter Weg, `405` 
 | `battery`, `charging` | Nur bei Rahmen mit Akku |
 | `sync`, `photos`, `errs`, `down` | Die Zahlen der Seite: Sekunden seit dem letzten Abgleich (-1: noch nie), Fotos in der Runde, Ausfälle in 24 Stunden, Fotoserver gerade nicht erreichbar (0/1). Fehlen in den ersten etwa 15 Sekunden nach dem Start |
 | `paused` | `true`, wenn die Diashow angehalten ist (`pause`). Ältere Apps haben das Feld nicht |
+| `night` | Nachtruhe: `none` (keine), `dim` (gedimmt) oder `off` (Bildschirm aus). Ältere Apps haben das Feld nicht |
+| `night_from`, `night_to` | Beginn und Ende der Nachtruhe in Minuten nach Mitternacht (0 bis 1439). **Fehlen**, wenn am Rahmen „Je Wochentag“ eingestellt ist |
 | `lux` | Raumhelligkeit in Lux (geglättet, eine Nachkommastelle). Kommt auch bei Helligkeit von Hand. Die Sensoren sind grob (beim kleinen Rahmen etwa 0 bis 3 im Zimmer). **Fehlt** ohne Lichtsensor oder vor der ersten Messung |
 | `store_mb`, `videos_mb`, `free_mb` | Gespeicherte Fotos, gespeicherte Videos, freier Platz |
 
@@ -49,6 +51,7 @@ Weitere Statuscodes: `401` Code fehlt oder falsch, `404` unbekannter Weg, `405` 
 | `next` | – | Zeigt sofort das nächste Foto |
 | `prev` | – | Zeigt das Foto davor (wie Wischen nach rechts, bis zu 30 zurück). Es passiert nichts, wenn es keins davor gibt |
 | `pause` | `on` (bool, Pflicht), `minutes` 1 bis 720 (Standard 60) | Hält die Diashow an (`on: true`) oder lässt sie weiterlaufen (`on: false`). Die Pause endet nach `minutes` von selbst, ein Neustart der App beendet sie auch. „Nächstes Foto“ und „Vorheriges Foto“ gehen währenddessen, die Pause bleibt. Ein Live-Foto läuft zu Ende, danach bleibt das Bild stehen |
+| `night` | `mode` (`none`, `dim`, `off`), `from`, `to` (Minuten nach Mitternacht, 0 bis 1439). Mindestens eins der drei Felder, gegeben ist nur das, was geändert wird | `dim` und `off` schalten die Nachtruhe ein, `none` aus. Die Zeiten bleiben dabei gespeichert. Gemeinsame Zeiten ändern nichts an Zeiten je Wochentag. Von `off` auf `dim` oder `none` kommt der von der Nachtruhe ausgeschaltete Bildschirm zurück. Die Zeiten gelten auch dafür, wann die App sich selbst aktualisiert. Hat der Rahmen Zeiten je Wochentag, antwortet `from`/`to` mit `400` (nur `mode` geht dann) |
 | `screen` | `on` (bool, Pflicht), `seconds` (nur bei `on: false`, Standard 8 Stunden) | Bildschirm ein oder aus. Die Taste am Rahmen weckt ihn jederzeit |
 | `brightness` | `percent` 1 bis 100 | Setzt die Helligkeit und beendet die Lichtsensor-Automatik. Die Automatik schaltet man am Rahmen wieder ein |
 | `message` | `text` (Pflicht, höchstens 280 Zeichen), `from` (höchstens 40), `line` (höchstens 80), `sound` (Standard `true`), `minutes` 1 bis 720 (Standard 120) | Zeigt die Karte „Nachricht“. Sie wartet, bis der Bildschirm an ist, bleibt bis zum Antippen und kommt höchstens dreimal wieder |

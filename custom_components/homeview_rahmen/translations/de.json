@@ -100,6 +100,24 @@
       "view": {
         "name": "Aktuelle Anzeige"
       }
+    },
+    "select": {
+      "night": {
+        "name": "Nachtruhe",
+        "state": {
+          "none": "Keine",
+          "dim": "Gedimmt",
+          "off": "Bildschirm aus"
+        }
+      }
+    },
+    "time": {
+      "night_from": {
+        "name": "Nachtruhe ab"
+      },
+      "night_to": {
+        "name": "Wieder hell um"
+      }
     }
   },
   "services": {
