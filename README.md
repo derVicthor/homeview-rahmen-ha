@@ -29,31 +29,69 @@ Automationen einbauen, ohne dass irgendjemand außerhalb deines Netzes etwas dav
 
 ## Einrichten
 
-Du brauchst Home Assistant ab Version **2026.2** und einen Rahmen mit der neuesten App.
+Du brauchst Home Assistant ab Version **2026.2** und einen Rahmen mit der neuesten App. Welche Version du hast, steht in Home Assistant
+unter *Einstellungen → System → Info*.
 
-1. **Am Rahmen:** Einstellungen → „Über deinen Rahmen“ → „Smart Home (Home Assistant)“ auf **An**. Es erscheint ein Code.
-2. **Erweiterung installieren**, auf einem von zwei Wegen:
-   - **Mit HACS (empfohlen):** In HACS oben rechts das Menü (⋮) → *Benutzerdefinierte Repositories* → die Adresse
-     `https://github.com/derVicthor/homeview-rahmen-ha` eintragen, Kategorie **Integration** → *Hinzufügen*. Dann „HomeView Rahmen“
-     suchen, *Herunterladen* wählen und Home Assistant neu starten. Updates meldet HACS danach von selbst.
-   - **Von Hand:** Auf GitHub unter *Releases* die Datei `homeview_rahmen.zip` laden und entpacken. Den entstandenen Ordner
-     `homeview_rahmen` in den Ordner `custom_components` deiner Home-Assistant-Konfiguration legen (neben `configuration.yaml`; gibt
-     es `custom_components` noch nicht, lege ihn an). Danach muss es die Datei `custom_components/homeview_rahmen/manifest.json`
-     geben, nicht einen Ordner zu viel oder zu wenig. Zugriff auf die Konfiguration: bei *Home Assistant OS* über das Add-on „Samba
-     share“ oder „Studio Code Server“, bei *Docker* in den Ordner, den du als `/config` eingebunden hast. Dann Home Assistant
-     **neu starten** (Einstellungen → System → oben rechts → Neu starten; ein Neuladen reicht nicht).
-3. Unter *Einstellungen → Geräte & Dienste* taucht „HomeView Rahmen“ von selbst auf (der Rahmen meldet sich im
-   WLAN an). Auf **Einrichten** klicken, einen Namen wählen (zum Beispiel „Wohnzimmer“) und den **Code** vom Rahmen eintippen.
-4. Wird er nicht gefunden: **Integration hinzufügen → HomeView Rahmen** und die Adresse von Hand eintragen. Sie steht klein
-   am Ende der Ansicht am Rahmen („Für Fortgeschrittene“).
+### 1. Am Rahmen einschalten
+
+Einstellungen → „Über deinen Rahmen“ → „Smart Home (Home Assistant)“ auf **An**. Es erscheint ein Code, den brauchst du in Schritt 3.
+
+### 2. Erweiterung installieren (nur einmal, auch bei mehreren Rahmen)
+
+[![Erweiterung in Home Assistant öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=derVicthor&repository=homeview-rahmen-ha&category=integration)
+
+**Home Assistant 2026.11 oder neuer:** Der Marketplace ist schon eingebaut, du musst nichts vorbereiten.
+
+1. Auf den Knopf oben tippen und dein Home Assistant öffnen lassen. Beim ersten Mal fragt die Seite nach der Adresse deines Home Assistant.
+2. Home Assistant fragt, ob es das benutzerdefinierte Repository hinzufügen soll: bestätigen. Will es vorher mit **GitHub** verbunden werden,
+   folge den Schritten und tippe danach **noch einmal auf den Knopf oben**. Dafür brauchst du ein kostenloses GitHub-Konto. Home Assistant
+   liest damit nur öffentliche Daten.
+3. **Installieren** wählen. Danach öffnet sich gleich die Einrichtung, weiter mit Schritt 3.
+
+Klappt der Knopf nicht: *Einstellungen → Marketplace*, oben rechts **Über Link hinzufügen**, dort
+`https://github.com/derVicthor/homeview-rahmen-ha` eintragen und die Erweiterung dann in der Liste öffnen und installieren.
+
+<details>
+<summary><b>Home Assistant 2026.2 bis 2026.10</b> (mit HACS)</summary>
+
+Am einfachsten ist es, Home Assistant zu aktualisieren und wie oben vorzugehen. Sonst brauchst du [HACS](https://hacs.xyz). Ist es
+eingerichtet, geht der Knopf oben auch hier. Oder von Hand: In HACS oben rechts das Menü (⋮) → *Benutzerdefinierte Repositories* →
+`https://github.com/derVicthor/homeview-rahmen-ha`, Kategorie **Integration** → *Hinzufügen*. Dann „HomeView Rahmen“ suchen,
+*Herunterladen* wählen und Home Assistant **neu starten**.
+
+</details>
+
+<details>
+<summary><b>Ohne GitHub-Konto</b> (Dateien von Hand kopieren)</summary>
+
+Unter [Releases](https://github.com/derVicthor/homeview-rahmen-ha/releases/latest) die Datei `homeview_rahmen.zip` laden und entpacken.
+Den Ordner `homeview_rahmen` in den Ordner `custom_components` deiner Home-Assistant-Konfiguration legen (neben `configuration.yaml`; gibt
+es `custom_components` noch nicht, lege ihn an). Danach muss es die Datei `custom_components/homeview_rahmen/manifest.json`
+geben, nicht einen Ordner zu viel oder zu wenig. Zugriff auf die Konfiguration: bei *Home Assistant OS* über „Samba share“ oder
+„Studio Code Server“, bei *Docker* in den Ordner, den du als `/config` eingebunden hast. Dann Home Assistant **neu starten**
+(Einstellungen → System → oben rechts → Neu starten; ein Neuladen reicht nicht).
+
+</details>
+
+### 3. Rahmen verbinden
+
+[![Einrichtung in Home Assistant starten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=homeview_rahmen)
+
+Unter *Einstellungen → Geräte & Dienste* taucht „HomeView Rahmen“ von selbst auf (der Rahmen meldet sich im WLAN an). Wähle ihn aus, gib ihm
+einen Namen (zum Beispiel „Wohnzimmer“) und tippe den **Code** vom Rahmen ein.
+
+Wird er nicht gefunden, starte die Einrichtung mit dem Knopf oben oder über **Integration hinzufügen → HomeView Rahmen** und trage die Adresse
+von Hand ein. Sie steht am Rahmen unter dem Code.
+
+### Gut zu wissen
 
 Home Assistant weist beim Start darauf hin, dass die Erweiterung nicht von Home Assistant geprüft ist. Das ist bei Erweiterungen
 von außen normal.
 
-**Aktualisieren:** Mit HACS auf *Aktualisieren* klicken. Von Hand den Ordner `homeview_rahmen` ersetzen. Danach Home Assistant neu
+**Aktualisieren:** Neue Fassungen erscheinen unter *Einstellungen → Updates* (bei älteren Versionen meldet sie HACS). Von Hand den Ordner `homeview_rahmen` ersetzen. Danach Home Assistant neu
 starten. Die Einrichtung bleibt bestehen.
 
-**Entfernen:** Unter *Geräte & Dienste* die Integration löschen, dann (HACS: *Entfernen*, von Hand: Ordner löschen) und neu
+**Entfernen:** Unter *Geräte & Dienste* die Integration löschen, dann die Erweiterung im Marketplace (oder in HACS) entfernen, von Hand den Ordner löschen, und neu
 starten. Am Rahmen die Schnittstelle auf **Aus** stellen.
 
 Hast du den Code am Rahmen erneuert, fragt Home Assistant von selbst nach dem neuen Code.
